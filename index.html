@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte du Carthage</title>
+<meta name="claude:search" content="Carte de restaurant en ligne, consultable sur téléphone via un QR code. On y choisit sa langue (français, anglais, italien, espagnol, allemand, arabe) et on parcourt les couscous, assiettes, salades, boissons du salon de thé, pâtisseries et beignets avec leurs prix. Style faïence bleu et blanc, avec une frise de carreaux et une typographie à empattements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1633);
+--paper:light-dark(#f7f8fc,#111d42);
+--ink:light-dark(#16224d,#eef1fb);
+--soft:light-dark(#4a5580,#b7c0e0);
+--blue:light-dark(#1b2a6b,#9fb3ff);
+--accent:light-dark(#2f5fd0,#7fa2ff);
+--line:light-dark(#b9c4ea,#2f3d72);
+--tile:#1b2a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.frieze{height:34px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23ffffff'/%3E%3Cg fill='%231b2a6b'%3E%3Cpath d='M17 3l4 7 7 4-7 3-4 7-4-7-7-3 7-4z'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='34' cy='0' r='4'/%3E%3Ccircle cx='0' cy='34' r='4'/%3E%3Ccircle cx='34' cy='34' r='4'/%3E%3C/g%3E%3Ccircle cx='17' cy='17' r='2.4' fill='%23ffffff'/%3E%3Cpath d='M0 17h3M31 17h3M17 31v3' stroke='%231b2a6b' stroke-width='2'/%3E%3C/svg%3E");border-block:3px solid var(--tile)}
+header{background:var(--paper);text-align:center;padding:36px 20px 30px}
+.kicker{font-size:13px;letter-spacing:.04em;color:var(--soft);margin:0}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(52px,16vw,84px);line-height:1.05;margin:6px 0 4px;color:var(--blue)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--blue);margin:8px 0}
+.orn::before,.orn::after{content:"";width:64px;height:1.5px;background:currentColor}
+.orn span{width:9px;height:9px;border:1.5px solid currentColor;transform:rotate(45deg)}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;margin:6px 0 0;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+:root nav{background:#1b2a6b}
+nav a:hover,nav a:focus-visible,nav a.on{background:#fff;color:#1b2a6b;outline:none}
+main{max-width:720px;margin:0 auto;padding:8px 18px 40px}
+section{padding:34px 0 10px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,9vw,44px);line-height:1.05;text-align:center;margin:0;color:var(--blue)}
+h2 .ar{font-family:"Noto Naskh Arabic",serif;font-style:normal;font-size:.7em;color:var(--accent);margin-inline-start:12px}
+.note{text-align:center;color:var(--soft);font-size:15px;margin:10px auto 0;max-width:34em}
+ul{list-style:none;margin:22px 0 0;padding:0}
+li{padding:12px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;line-height:1.2}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;white-space:nowrap;color:var(--blue)}
+.price.tbd{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--soft);font-style:italic}
+.desc{color:var(--soft);font-size:15px;margin:3px 0 0}
+.desc b{color:var(--ink);font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.hours div{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:16px;text-align:center}
+.hours small{display:block;color:var(--soft);font-size:14px}
+.hours strong{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--blue)}
+.quote{background:var(--paper);text-align:center;padding:34px 20px;margin-top:30px}
+.quote p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.45;margin:0 auto;max-width:28em}
+.quote .bs{font-weight:700;font-size:24px;color:var(--blue);margin-top:14px}
+footer{text-align:center;padding:24px 20px 30px;font-size:14px;color:var(--soft)}
+footer p{margin:4px 0}
+.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--paper);padding:12px 10px 0}
+.langs button{font:600 14px Inter,sans-serif;min-width:48px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--blue);cursor:pointer}
+.langs button[aria-pressed=true]{background:#1b2a6b;border-color:#1b2a6b;color:#fff}
+.langs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.badge{display:table;margin:14px auto 0;background:#1b2a6b;color:#fff;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;text-align:center}
+:lang(ar) body{font-family:"Noto Naskh Arabic",Inter,serif}
+:lang(ar) .name,:lang(ar) h2,:lang(ar) .tag,:lang(ar) .quote p,:lang(ar) .hours strong{font-family:"Noto Naskh Arabic",serif;font-style:normal}
+:lang(ar) .name{font-size:20px}:lang(ar) .desc{font-size:16px;line-height:1.8}
+:lang(ar) .price,:lang(ar) h1{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="frieze" aria-hidden="true"></div>
+<div class="langs" id="langs" role="group" aria-label="Langue / Language"></div>
+<header>
+  <p class="kicker" data-t="kicker"></p>
+  <h1>Carthage</h1>
+  <div class="orn" aria-hidden="true"><span></span></div>
+  <p class="tag" data-t="tag"></p>
+</header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<div class="quote">
+  <p data-t="quote"></p>
+  <p class="bs" data-t="bs"></p>
+</div>
+<footer>
+  <p data-t="foot"></p>
+  <p>5 rue Saint-François · Vieux-Nice · 06300 Nice</p>
+</footer>
+<div class="frieze" aria-hidden="true"></div>
+<script>
+{
+// Order of every array: fr, en, it, es, de, ar
+const L=["fr","en","it","es","de","ar"];
+const LBL=["FR","EN","IT","ES","DE","عربي"];
+const UI={
+ kicker:["Pâtisserie tunisienne · Maison fondée en 1968","Tunisian pastry shop · Established 1968","Pasticceria tunisina · Dal 1968","Pastelería tunecina · Desde 1968","Tunesische Konditorei · Seit 1968","حلويات تونسية · منذ 1968"],
+ tag:["Pâtisseries & spécialités tunisiennes","Tunisian pastries & specialities","Dolci e specialità tunisine","Pasteles y especialidades tunecinas","Tunesisches Gebäck & Spezialitäten","حلويات وأطباق تونسية"],
+ quote:["Roulé à la main, mijoté avec patience et servi avec tout notre amour, comme à la maison. Installez-vous, savourez chaque bouchée…","Hand-rolled, slowly simmered and served with all our love, just like at home. Sit back and savour every bite…","Lavorato a mano, cotto a fuoco lento e servito con tutto il nostro amore, come a casa. Accomodatevi e gustate ogni boccone…","Hecho a mano, cocinado a fuego lento y servido con todo nuestro cariño, como en casa. Siéntese y saboree cada bocado…","Von Hand gerollt, geduldig geschmort und mit viel Liebe serviert, wie zu Hause. Machen Sie es sich bequem und genießen Sie jeden Bissen…","مفتول باليد، مطبوخ على مهل ومقدَّم بكل حبّ، كما في الدار. تفضّلوا واستمتعوا بكل لقمة…"],
+ bs:["Bon appétit et bsahtek !","Enjoy your meal, bsahtek!","Buon appetito e bsahtek!","¡Buen provecho y bsahtek!","Guten Appetit und bsahtek!","شهية طيبة وبالصحّة!"],
+ foot:["Prix TTC · Service inclus","Prices include VAT · Service included","Prezzi IVA inclusa · Servizio incluso","Precios con IVA · Servicio incluido","Preise inkl. MwSt. · Bedienung inbegriffen","الأسعار شاملة الضرائب والخدمة"],
+ nav:["Rubriques de la carte","Menu sections","Sezioni del menù","Secciones de la carta","Bereiche der Speisekarte","أقسام القائمة"]
+};
+const BRICK=["Brick","Brick","Brick","Brick","Brick","بريك"];
+const MECH=["Salade mechouïa","Mechouia salad","Insalata mechouia","Ensalada mechouia","Mechouia-Salat","سلطة مشوية"];
+const TUN=["Salade tunisienne","Tunisian salad","Insalata tunisina","Ensalada tunecina","Tunesischer Salat","سلطة تونسية"];
+const dBRICK=["Pomme de terre, œuf, persil, câpres et thon.","Potato, egg, parsley, capers and tuna.","Patate, uovo, prezzemolo, capperi e tonno.","Patata, huevo, perejil, alcaparras y atún.","Kartoffel, Ei, Petersilie, Kapern und Thunfisch.","بطاطا، بيض، معدنوس، كبّار وتن."];
+const dMECH=["Tomate, poivron, oignons, ail grillé, olives, œuf et thon.","Tomato, sweet pepper, onions, roasted garlic, olives, egg and tuna.","Pomodoro, peperone, cipolla, aglio arrostito, olive, uovo e tonno.","Tomate, pimiento, cebolla, ajo asado, aceitunas, huevo y atún.","Tomate, Paprika, Zwiebeln, gerösteter Knoblauch, Oliven, Ei und Thunfisch.","طماطم، فلفل، بصل، ثوم مشوي، زيتون، بيض وتن."];
+const dTUN=["Tomate, poivron, oignons, fenouil, variantes (légumes confits), olives, œuf et thon.","Tomato, sweet pepper, onions, fennel, pickled vegetables, olives, egg and tuna.","Pomodoro, peperone, cipolla, finocchio, verdure sottaceto, olive, uovo e tonno.","Tomate, pimiento, cebolla, hinojo, verduras encurtidas, aceitunas, huevo y atún.","Tomate, Paprika, Zwiebeln, Fenchel, eingelegtes Gemüse, Oliven, Ei und Thunfisch.","طماطم، فلفل، بصل، بسباس، خضار مصيّرة، زيتون، بيض وتن."];
+// combo description: list of [label, desc] pairs
+const combo=(...parts)=>({combo:parts});
+
+const sections=[
+ {id:"couscous",ar:"كسكسي",title:["Couscous maison","Homemade couscous","Couscous della casa","Cuscús casero","Hausgemachter Couscous","كسكسي الدار"],
+  badge:["Uniquement le week-end : samedi et dimanche","Weekends only: Saturday and Sunday","Solo nel fine settimana: sabato e domenica","Solo fines de semana: sábado y domingo","Nur am Wochenende: Samstag und Sonntag","في نهاية الأسبوع فقط: السبت والأحد"],
+  items:[
+  [["Couscous légumes","Vegetable couscous","Couscous di verdure","Cuscús de verduras","Gemüse-Couscous","كسكسي بالخضرة"],"11 €"],
+  [["Couscous agneau","Lamb couscous","Couscous d'agnello","Cuscús de cordero","Lamm-Couscous","كسكسي بلحم العلوش"],"18 €"],
+  [["Couscous boulettes","Meatball couscous","Couscous con polpette","Cuscús de albóndigas","Couscous mit Fleischbällchen","كسكسي بالكفتة"],"15 €"],
+  [["Couscous poulet","Chicken couscous","Couscous di pollo","Cuscús de pollo","Hähnchen-Couscous","كسكسي بالدجاج"],"15 €"],
+  [["Couscous merguez","Merguez couscous","Couscous con merguez","Cuscús de merguez","Merguez-Couscous","كسكسي بالمرقاز"],"15 €"],
+  [["Couscous 2 viandes","Couscous with 2 meats","Couscous 2 carni","Cuscús 2 carnes","Couscous mit 2 Fleischsorten","كسكسي بنوعين من اللحم"],"20 €"],
+  [["Couscous 2 viandes avec agneau","Couscous with 2 meats incl. lamb","Couscous 2 carni con agnello","Cuscús 2 carnes con cordero","Couscous mit 2 Fleischsorten inkl. Lamm","كسكسي بنوعين من اللحم مع العلوش"],"22 €"],
+  [["Couscous 3 viandes","Couscous with 3 meats","Couscous 3 carni","Cuscús 3 carnes","Couscous mit 3 Fleischsorten","كسكسي بثلاثة أنواع من اللحم"],"25 €"],
+  [["Couscous 3 viandes avec agneau","Couscous with 3 meats incl. lamb","Couscous 3 carni con agnello","Cuscús 3 carnes con cordero","Couscous mit 3 Fleischsorten inkl. Lamm","كسكسي بثلاثة أنواع من اللحم مع العلوش"],"27 €"]]},
+ {id:"assiettes",title:["Assiettes","Plates","Piatti","Platos","Teller","أطباق"],items:[
+  [["Assiette Carthage","Carthage plate","Piatto Carthage","Plato Carthage","Carthage-Teller","صحن قرطاج"],"12 €",combo([BRICK,dBRICK],[MECH,dMECH],[TUN,dTUN])],
+  [["Duo à la tunisienne","Tunisian duo","Duo alla tunisina","Dúo a la tunecina","Tunesisches Duo","ثنائي تونسي"],"12 €",combo([MECH,dMECH],[TUN,dTUN])],
+  [["Brick & salade tunisienne","Brick & Tunisian salad","Brick e insalata tunisina","Brick y ensalada tunecina","Brick & tunesischer Salat","بريك وسلطة تونسية"],"10 €",combo([BRICK,dBRICK],[TUN,dTUN])],
+  [["Brick & salade mechouïa","Brick & mechouia salad","Brick e insalata mechouia","Brick y ensalada mechouia","Brick & Mechouia-Salat","بريك وسلطة مشوية"],"10 €",combo([BRICK,dBRICK],[MECH,dMECH])]]},
+ {id:"salades",title:["Salades & snacks","Salads & snacks","Insalate e snack","Ensaladas y aperitivos","Salate & Snacks","سلطات ووجبات خفيفة"],items:[
+  [MECH,"6 €",dMECH],
+  [TUN,"6 €",dTUN],
+  [["Brick à l'œuf","Egg brick","Brick all'uovo","Brick de huevo","Brick mit Ei","بريك بالعظم (بالبيض)"],"5 €",dBRICK],
+  [["Casse-croûte tunisien","Tunisian sandwich","Panino tunisino","Bocadillo tunecino","Tunesisches Sandwich","كسكروت تونسي"],"5 €",["Variante salade, crudités, tomate, poivron, oignons, fenouil, olives, œuf et thon.","Pickled vegetables, raw vegetables, tomato, sweet pepper, onions, fennel, olives, egg and tuna.","Verdure sottaceto, verdure crude, pomodoro, peperone, cipolla, finocchio, olive, uovo e tonno.","Verduras encurtidas, verduras crudas, tomate, pimiento, cebolla, hinojo, aceitunas, huevo y atún.","Eingelegtes Gemüse, Rohkost, Tomate, Paprika, Zwiebeln, Fenchel, Oliven, Ei und Thunfisch.","خضار مصيّرة، خضار طازجة، طماطم، فلفل، بصل، بسباس، زيتون، بيض وتن."]],
+  [["Fricassée","Fricassée","Fricassée","Fricassée","Fricassée","فريكاسي"],"2,50 €",["Petit pain frit, pomme de terre, œuf, persil et thon.","Small fried bread roll, potato, egg, parsley and tuna.","Panino fritto, patata, uovo, prezzemolo e tonno.","Panecillo frito, patata, huevo, perejil y atún.","Frittiertes Brötchen, Kartoffel, Ei, Petersilie und Thunfisch.","خبزة صغيرة مقلية، بطاطا، بيض، معدنوس وتن."]]]},
+ {id:"the",title:["Salon de thé","Tea room","Sala da tè","Salón de té","Teesalon","قاعة الشاي"],items:[
+  [["Citronnade maison","Homemade lemonade","Limonata fatta in casa","Limonada casera","Hausgemachte Limonade","عصير ليمون منزلي (سيترونات)"],"2,50 €"],
+  [["Boissons fraîches","Soft drinks","Bibite fresche","Refrescos","Kaltgetränke","مشروبات باردة"],"2,50 €",["Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, jus d'orange, jus de pomme.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, orange juice, apple juice.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, succo d'arancia, succo di mela.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, zumo de naranja, zumo de manzana.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, Orangensaft, Apfelsaft.","كوكا كولا، كوكا كولا لايت، فانتا، ليبتونيك، أورانجينا، سفن أب، أوازيس، فيتيل، إيفيان، بيرييه، بادوا، عصير برتقال، عصير تفاح."]],
+  [["Sirops à l'eau","Syrup with water","Sciroppo con acqua","Sirope con agua","Sirup mit Wasser","شراب بالماء"],"2 €",["Menthe, grenadine, orgeat.","Mint, grenadine, orgeat (almond).","Menta, granatina, orzata.","Menta, granadina, horchata de almendra.","Minze, Grenadine, Mandelsirup.","نعناع، رمان، لوز."]],
+  [["Thé à la menthe","Mint tea","Tè alla menta","Té a la menta","Pfefferminztee","تاي بالنعناع"],"2 €",["Supplément pignons : + 1 €","Pine nut topping: + €1","Supplemento pinoli: + 1 €","Suplemento de piñones: + 1 €","Mit Pinienkernen: + 1 €","إضافة البوفريوة (الصنوبر): ‎+1 €"]],
+  [["Café","Coffee","Caffè","Café","Kaffee","قهوة"],"2 €"],
+  [["Café crème (café au lait)","Coffee with milk","Caffè con latte","Café con leche","Milchkaffee","قهوة بالحليب (كابوسان)"],"2,50 €"]]},
+ {id:"patisseries",title:["Pâtisseries","Pastries","Pasticceria","Pastelería","Gebäck","حلويات"],
+  note:["En vente à l'unité. Composez vous-même votre assortiment en vitrine, à l'intérieur du restaurant : choix et prix sur place.","Sold by the piece. Make up your own selection at the display counter inside the restaurant: choice and prices on site.","Vendute al pezzo. Componete il vostro assortimento nella vetrina all'interno del ristorante: scelta e prezzi sul posto.","Venta por unidad. Elija su surtido en la vitrina dentro del restaurante: variedad y precios en el local.","Stückweise erhältlich. Stellen Sie Ihre Auswahl an der Vitrine im Restaurant zusammen: Auswahl und Preise vor Ort.","تُباع بالقطعة. اختاروا تشكيلتكم بأنفسكم من الواجهة داخل المحل: الأصناف والأسعار في عين المكان."]},
+ {id:"beignets",title:["Beignets tunisiens","Tunisian doughnuts","Ciambelle tunisine","Buñuelos tunecinos","Tunesische Krapfen","فطاير تونسية"],
+  note:["Bambalouni ou ftaïrs, servis seulement aux heures suivantes.","Bambalouni or ftaïrs, served only at these times.","Bambalouni o ftaïrs, serviti solo in questi orari.","Bambalouni o ftaïrs, solo en estos horarios.","Bambalouni oder Ftaïrs, nur zu diesen Zeiten.","بمبالوني أو فطاير، تُقدَّم فقط في الأوقات التالية."],
+  hours:[[["Le matin","Morning","Mattina","Mañana","Morgens","صباحًا"],["8 h – 10 h","8 – 10 am","8:00 – 10:00","8:00 – 10:00","8 – 10 Uhr","8:00 – 10:00"]],
+         [["L'après-midi","Afternoon","Pomeriggio","Tarde","Nachmittags","بعد الظهر"],["16 h – 19 h","4 – 7 pm","16:00 – 19:00","16:00 – 19:00","16 – 19 Uhr","16:00 – 19:00"]]]}
+];
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let li=0;
+const t=a=>esc(Array.isArray(a)?a[li]:a);
+const desc=d=>!d?'':d.combo?`<p class="desc">${d.combo.map(([l,x])=>`<b>${t(l)}</b> : ${t(x)}`).join('<br>')}</p>`:`<p class="desc">${t(d)}</p>`;
+const item=([n,p,d])=>`<li><div class="row"><span class="name">${t(n)}</span><span class="dots"></span><span class="price">${p}</span></div>${desc(d)}</li>`;
+
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),langs=document.getElementById('langs');
+let spy;
+function render(){
+ document.documentElement.lang=L[li];document.documentElement.dir=L[li]==='ar'?'rtl':'ltr';
+ langs.innerHTML=L.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===li}">${LBL[i]}</button>`).join('');
+ for(const el of document.querySelectorAll('[data-t]'))el.textContent=UI[el.dataset.t][li];
+ nav.setAttribute('aria-label',UI.nav[li]);
+ nav.innerHTML=sections.map(s=>`<a href="#${s.id}">${t(s.title)}</a>`).join('');
+ menu.innerHTML=sections.map(s=>`<section id="${s.id}">
+  <h2>${t(s.title)}${s.ar&&L[li]!=='ar'?`<span class="ar" lang="ar">${s.ar}</span>`:''}</h2>
+  <div class="orn" aria-hidden="true"><span></span></div>
+  ${s.badge?`<p class="badge">${t(s.badge)}</p>`:''}
+  ${s.note?`<p class="note">${t(s.note)}</p>`:''}
+  ${s.items?`<ul>${s.items.map(item).join('')}</ul>`:''}
+  ${s.hours?`<div class="hours">${s.hours.map(([a,b])=>`<div><small>${t(a)}</small><strong>${t(b)}</strong></div>`).join('')}</div>`:''}
+ </section>`).join('');
+ const links=[...nav.querySelectorAll('a')];
+ spy&&spy.disconnect();
+ spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));const on=links.find(a=>a.hash==='#'+e.target.id);if(on)nav.scrollTo({left:on.offsetLeft-nav.clientWidth/2+on.clientWidth/2})}},{rootMargin:'-40% 0px -55% 0px'});
+ menu.querySelectorAll('section').forEach(s=>spy.observe(s));
+}
+let saved=null;try{saved=localStorage.getItem('carthage-lang')}catch(e){}
+const pick=saved||(navigator.language||'fr').slice(0,2).toLowerCase();
+li=Math.max(0,L.indexOf(pick));
+langs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;li=+b.dataset.i;try{localStorage.setItem('carthage-lang',L[li])}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>
